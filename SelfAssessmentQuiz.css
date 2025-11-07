@@ -1,0 +1,104 @@
+body{
+  background-image: url('Self2.jpg');  
+  background-size:cover; 
+}
+
+.rightsidebar {
+  left: 50px;
+  top: 200px;
+  font-size: 30px;
+  border: 3px solid black; 
+  border-radius: 8px;
+  width: 15rem;
+  background-color: rgb(240, 230, 250);
+  font-family: 'Times New Roman', Times, serif;
+}
+.sidebar {
+  position: fixed;
+  top: 250px;
+  left: 30px;
+  border: 3px solid #9bd3a4;
+  margin-bottom: 20px;
+  width: 280px;
+  border-radius: 8px;
+}
+
+.sidebar ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  margin: 18px 0;
+  font-weight: bold;
+  color: #010101;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 25px;
+  font-family: 'Times New Roman', Times, serif;
+  padding: 8px;
+}
+
+.sidebar li:hover {
+  color: #8a8a94; 
+}
+
+.content{
+  text-align: left;
+  position: fixed;
+  top: 20px;
+  right: 370px;
+}
+
+h1{
+font-family: 'Times New Roman', Times, serif;
+text-align: center;
+  font-size: 50px;
+  border: 2px solid #333;
+  border-radius: 8px;
+  background-color: #fafafa;
+  width: 40rem;
+ border: 2px solid #333;
+  border-radius: 8px;
+  background-color: #fafafa;
+  width: 30rem;
+  
+}
+
+h4{
+  font-family: 'Times New Roman', Times, serif;
+  text-align: center;
+  font-size: 17px;
+  border: 2px solid #333;
+  border-radius: 6px;
+
+}
+
+.content h3{
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 17px;
+  border: 2px solid #333;
+  border-radius: 6px;
+  position: fixed;
+  right: 270px;
+  top: 560px;
+  
+}
+
+.content li {
+      text-align: left;
+  list-style-type: circle;
+  margin: 18px 0;
+  color: #000000;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+h3 li {
+  list-style-type: none;
+}
+
+
+
+

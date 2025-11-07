@@ -1,0 +1,75 @@
+body{
+  background-image: url('Skill.jpg');  
+  background-size:cover; 
+}
+
+.sidebar {
+  position: fixed;
+  top: 250px;
+  left: 55px;
+  border: 3px solid #9bd3a4;
+  margin-bottom: 20px;
+  width: 280px;
+  border-radius: 8px;
+}
+
+.sidebar ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  margin: 18px 0;
+  font-weight: bold;
+  color: #010101;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 25px;
+  font-family: 'Times New Roman', Times, serif;
+  padding: 8px;
+}
+
+.sidebar li:hover {
+  color: #8a8a94; 
+}
+
+.content{
+  position: fixed;
+  top: 100px;
+  right: 330px
+}
+
+h1{
+font-family: 'Times New Roman', Times, serif;
+  font-size: 50px;
+  border: 2px solid #333;
+  border-radius: 8px;
+  background-color: #fafafa;
+  width: 40rem;
+ border: 2px solid #333;
+  border-radius: 8px;
+  background-color: #fafafa;
+  width: 40rem;
+text-align: center;
+}
+
+.content li {
+  list-style-type: disc;
+  margin: 18px 0;
+  color: #000000;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 18px;
+  font-family: 'Times New Roman', Times, serif;
+text-align: left;
+padding: 3px;
+}
+
+
+h4{
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 24px;
+  border: 2px solid #333;
+  border-radius: 6px;
+}

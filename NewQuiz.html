@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html> 
+<head>
+  <title> Quiz! </title>
+  <link rel="stylesheet" href="./NewQuiz.css"> 
+
+ <audio controls>
+  <source src="calm-gaming-vibes-332207.mp3" type="audio/mpeg">
+</audio> 
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self Assessment Quiz Game</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    text-align: center;
+    color: #333;
+  }
+  h1 { margin-top: 20px; font-size: 2em; }
+  .quiz-box {
+    background: white;
+    border-radius: 20px;
+    width: 80%;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  }
+  .question { font-size: 1.1em; margin-bottom: 15px; }
+  .options button {
+    background: #6c63ff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+  }
+  .options button:hover { background: #5848ff; }
+  .hidden { display: none; }
+  #timer { font-weight: bold; color: #ff4747; }
+  #resultBox {
+    background: #fff8e1;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  }
+</style>
+</head>
+<body>
+
+<h1>🧠 Self Assessment Quiz</h1>
+<p id="timer">Time Left: 60s</p>
+
+<div class="quiz-box">
+  <div id="questionContainer">
+    <p class="question" id="questionText"></p>
+    <div class="options" id="optionsContainer"></div>
+  </div>
+  <button id="nextBtn" class="hidden" onclick="nextQuestion()">Next</button>
+</div>
+
+<div id="resultBox" class="hidden"></div>
+
+<script>
+const questions = [
+  "I feel mentally exhausted after a typical workday.",
+  "I struggle to concentrate on tasks or meetings for long periods.",
+  "I feel pressured to meet high expectations or tight deadlines.",
+  "I find it difficult to switch off from work-related thoughts after hours.",
+  "I often multitask because I feel there’s too much to do at once.",
+  "I rarely have time for learning, reading, or creative thinking at work.",
+  "I feel my work environment lacks mental stimulation or growth opportunities.",
+  "I experience frequent tension headaches or fatigue related to mental strain.",
+  "I feel frustrated when I can’t solve problems as quickly as I’d like.",
+  "I believe my intellectual abilities are being underused or undervalued at work."
+];
+
+const options = [
+  { text: "Never", value: 1 },
+  { text: "Rarely", value: 2 },
+  { text: "Sometimes", value: 3 },
+  { text: "Often", value: 4 },
+  { text: "Always", value: 5 }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let timeLeft = 60;
+let timer;
+
+function startQuiz() {
+  showQuestion();
+  timer = setInterval(() => {
+    timeLeft--;
+    document.getElementById("timer").textContent = `Time Left: ${timeLeft}s`;
+    if (timeLeft <= 0) finishQuiz();
+  }, 1000);
+}
+
+function showQuestion() {
+  document.getElementById("nextBtn").classList.add("hidden");
+  const qText = document.getElementById("questionText");
+  const optionsContainer = document.getElementById("optionsContainer");
+  qText.textContent = questions[currentQuestion];
+  optionsContainer.innerHTML = "";
+  options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.textContent = `${opt.text} (${opt.value})`;
+    btn.onclick = () => selectAnswer(opt.value);
+    optionsContainer.appendChild(btn);
+  });
+}
+
+function selectAnswer(value) {
+  score += value;
+  document.getElementById("nextBtn").classList.remove("hidden");
+}
+
+function nextQuestion() {
+  currentQuestion++;
+  if (currentQuestion < questions.length) {
+    showQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  clearInterval(timer);
+  document.querySelector(".quiz-box").classList.add("hidden");
+  const resultBox = document.getElementById("resultBox");
+  resultBox.classList.remove("hidden");
+
+  let feedback;
+  if (score <= 20) feedback = "🟢 Low stress — Great job maintaining balance!";
+  else if (score <= 35) feedback = "🟠 Moderate stress — Try more rest and creativity!";
+  else feedback = "🔴 High stress — Take breaks and focus on relaxation!";
+
+  resultBox.innerHTML = `
+    <h2>Your Score: ${score}</h2>
+    <p>${feedback}</p>
+    <button onclick="location.reload()">Play Again</button>
+  `;
+}
+
+startQuiz();
+</script>
+
+<div class="sidebar">
+    <ul>
+      <li><a href="Index.html">🏠 Home</a></li>
+      <li><a href="SelfAssessmentQuiz.html">Self Assessment Quiz</a></li>
+
+</body>
+</html>
